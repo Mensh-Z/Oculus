@@ -1,0 +1,137 @@
+﻿@model IEnumerable<FinalGraduationProject.Data.Models.ViolationReport>
+@{ ViewData["Title"] = "Visual Evidence Hub"; }
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<link rel="stylesheet" href="~/css/style/evidencehub.css" />
+<div class="container mt-4 animate__animated animate__fadeIn">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">
+                <i class="bi bi-camera-reels-fill text-primary me-2"></i>
+                @(ViewBag.IsSingleView == true ? "Specific Incident Proof" : "Evidence Gallery")
+            </h2>
+            <p class="text-muted">@(ViewBag.IsSingleView == true ? "Showing the recorded proof for the selected report." : "Review all AI-detected violations and evidence.")</p>
+        </div>
+        
+        <div class="d-flex gap-2 align-items-center">
+            @if (ViewBag.IsSingleView == true) {
+                <a asp-action="Evidence" class="btn btn-primary shadow-sm px-4 rounded-pill">
+                    <i class="bi bi-collection-play me-1"></i> View Full Evidence Hub
+                </a>
+            } else {
+                <span class="badge bg-dark px-3 py-2 shadow-sm">Total Reports: @Model.Count()</span>
+            }
+        </div>
+    </div>
+
+    @if (!Model.Any()) {
+        <div class="alert alert-info text-center py-5 shadow-sm border-0">
+            <i class="bi bi-info-circle display-4 mb-3 d-block"></i>
+            <h4>No evidence found</h4>
+        </div>
+    } else {
+        <div class="row row-cols-1 row-cols-md-3 g-4 @(ViewBag.IsSingleView == true ? "justify-content-center" : "")">
+            @foreach (var item in Model) {
+                <div class="col" id="card-@item.LogId">
+                    <div class="card h-100 shadow-sm border-0 hover-shadow transition @(ViewBag.IsSingleView == true ? "border border-primary border-2 shadow-lg" : "")">
+                        <div class="position-relative bg-dark overflow-hidden" style="height:220px">
+                            <img src="@(string.IsNullOrEmpty(item.ImagePath) ? "/images/video_placeholder.jpg" : item.ImagePath)" 
+                                 class="card-img-top w-100 h-100" style="object-fit: cover;" 
+                                 id="img-@item.LogId"
+                                 alt="Violation Snapshot">
+                            
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <span class="badge bg-dark bg-opacity-75">Stream #@item.CameraStreamId</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <span class="badge @(item.ViolationType == "OralCheating" ? "bg-danger" : (item.ViolationType == "NoFace" ? "bg-warning text-dark" : "bg-dark")) mb-2">
+                                @(item.ViolationType == "OralCheating" ? "Oral Cheating" : item.ViolationType)
+                            </span>
+
+                            <p class="small text-muted mb-1"><i class="bi bi-calendar-event me-1"></i>@item.Timestamp.ToString("f")</p>
+                            
+                            <p class="card-text small text-dark">
+                                <strong>Analysis:</strong> @(item.Details?.Replace("OralCheating", "Oral Cheating") ?? "No details available")
+                            </p>
+                            
+                            <button id="btn-@item.LogId" class="btn btn-sm btn-outline-primary w-100 fw-bold shadow-sm" 
+                                    onclick="checkAndShowEvidence('@item.ImagePath', '@item.LogId')">
+                                <i class="bi bi-eye-fill me-1"></i> View Recorded Evidence
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<div class="modal fade" id="evidenceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-0 shadow-lg">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title fw-bold"><i class="bi bi-shield-exclamation text-warning me-2"></i>Evidence Case #<span id="displayCaseId"></span></h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0 text-center bg-black d-flex align-items-center justify-content-center" style="min-height: 400px;">
+                <div id="modalContentPlaceholder" class="w-100">
+                    <div class="spinner-border text-primary" role="status"></div>
+                </div>
+            </div>
+            <div class="modal-footer border-secondary py-2 justify-content-center">
+                <small class="text-white-50 small">AI Verified Record - Graduation Project 2026</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition { transition: all 0.3s ease; }
+    .hover-shadow:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+</style>
+
+@section Scripts {
+<script>
+    function checkAndShowEvidence(imagePath, logId) {
+        const placeholder = document.getElementById('modalContentPlaceholder');
+        const caseIdSpan = document.getElementById('displayCaseId');
+        caseIdSpan.innerText = logId;
+        
+        const videoUrl = `/videos/violations/vid_${logId}.webm`;
+
+        placeholder.innerHTML = '<div class="spinner-border text-primary" role="status"></div>';
+        const myModal = new bootstrap.Modal(document.getElementById('evidenceModal'));
+        myModal.show();
+
+        fetch(videoUrl, { method: 'HEAD' })
+            .then(response => {
+                if (response.ok) {
+                    placeholder.innerHTML = `
+                        <video controls autoplay class="w-100 shadow-lg" style="max-height: 80vh;">
+                            <source src="${videoUrl}" type="video/webm">
+                            Your browser does not support the video tag.
+                        </video>`;
+                } else {
+                    placeholder.innerHTML = `<img src="${imagePath}" class="img-fluid animate__animated animate__fadeIn" onerror="this.src='/images/video_placeholder.jpg'" />`;
+                }
+            })
+            .catch(() => {
+                placeholder.innerHTML = `<img src="${imagePath}" class="img-fluid" />`;
+            });
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const openLogId = '@ViewBag.OpenLogId';
+        
+        if (openLogId && openLogId !== '') {
+            const img = document.getElementById('img-' + openLogId);
+            if (img) {
+                setTimeout(() => {
+                    checkAndShowEvidence(img.src, openLogId);
+                }, 600); 
+            }
+        }
+    });
+</script>
+}

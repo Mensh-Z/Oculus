@@ -1,0 +1,108 @@
+﻿@model IEnumerable<FinalGraduationProject.Data.Models.ViolationReport>
+
+@{
+    ViewData["Title"] = "Reports Log";
+
+}
+<link rel="stylesheet" href="~/css/style/repotlog.css" />
+
+<body>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 animate__animated animate__fadeIn">
+        <div>
+            <h2 class="text-dark fw-bold mb-0">
+                <i class="bi bi-file-earmark-bar-graph text-primary me-2"></i>Violation Reports Log
+            </h2>
+            <p class="text-muted small">Comprehensive list of all detected incidents for official documentation.</p>
+        </div>
+        
+        <div class="d-flex gap-2">
+            <a asp-action="Evidence" class="btn btn-outline-primary btn-sm shadow-sm px-3 rounded-pill">
+                <i class="bi bi-camera-reels me-1"></i> Switch to Evidence Hub
+            </a>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm shadow-sm px-3 rounded-pill">
+                <i class="bi bi-arrow-left"></i> Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow border-0" style="border-radius: 15px; overflow: hidden;">
+        <div class="card-body p-0">
+            @if (Model == null || !Model.Any())
+            {
+                <div class="p-5 text-center">
+                    <i class="bi bi-inbox display-4 text-muted d-block mb-3"></i>
+                    <p class="text-muted">No violation reports found for your sessions yet.</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Time Captured</th>
+                                <th>Violation Type</th>
+                                <th>Camera Source</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var report in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold text-secondary">
+                                        @report.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")
+                                    </td>
+                                    <td>
+                                        @{
+                                            var badgeClass = report.ViolationType switch
+                                            {
+                                                "OralCheating" => "bg-danger",
+                                                "NoFace" => "bg-warning text-dark",
+                                                "MobilePhone" => "bg-dark",
+                                                _ => "bg-primary"
+                                            };
+                                            var displayText = report.ViolationType == "OralCheating" ? "Oral Cheating" : report.ViolationType;
+                                        }
+                                        <span class="badge @badgeClass rounded-pill px-3 py-2">
+                                            @displayText
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="text-muted small">
+                                            <i class="bi bi-camera-video me-1"></i>Stream #@report.CameraStreamId
+                                        </span>
+                                    </td>
+                                    <td class="text-center pe-3">
+                                        <div class="btn-group shadow-sm">
+                                            <a asp-action="Evidence" asp-route-openLogId="@report.LogId" class="btn btn-sm btn-primary px-3" title="View Specific Evidence">
+                                                <i class="bi bi-eye-fill"></i>
+                                            </a>
+                                            <a asp-action="Details" asp-route-id="@report.LogId" class="btn btn-sm btn-outline-dark px-3" title="Full Details">
+                                                <i class="bi bi-info-circle"></i>
+                                            </a>
+                                            <a asp-action="DownloadViolationPDF" asp-route-id="@report.LogId" class="btn btn-sm btn-danger px-3" title="Download PDF">
+                                                <i class="bi bi-file-earmark-pdf"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+        <div class="card-footer bg-white text-muted small py-3">
+            <i class="bi bi-info-circle me-1 text-primary"></i> <b>Reporting View:</b> Click <b>Eye Icon</b> to view only the evidence related to that specific incident.
+        </div>
+    </div>
+</div>
+</body>
+<style>
+    .table thead th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.8px; padding: 18px; color: #555; border-bottom: 2px solid #eee; }
+    .table tbody tr:hover { background-color: #f8f9ff !important; transition: background-color 0.3s ease; }
+    .btn-group .btn { border-radius: 5px; margin: 0 2px; }
+    .badge { font-size: 0.75rem; font-weight: 600; }
+</style>

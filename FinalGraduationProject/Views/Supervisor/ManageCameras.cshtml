@@ -1,0 +1,80 @@
+﻿@model IEnumerable<FinalGraduationProject.Data.Models.CameraStream>
+
+@{
+    ViewData["Title"] = "Camera Management";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0" style="border-radius: 15px;">
+                <div class="card-header bg-primary text-white text-center fw-bold" style="border-radius: 15px 15px 0 0;">
+                    <i class="bi bi-plus-circle me-2"></i> Add New Camera
+                </div>
+                <div class="card-body">
+                    <form asp-action="AddCamera" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Camera Name</label>
+                            <input name="CameraName" class="form-control form-control-sm" placeholder="e.g. Hall 101" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Stream URL</label>
+                            <input name="StreamUrl" class="form-control form-control-sm" placeholder="http://..." required />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm">
+                            <i class="bi bi-save"></i> Save Camera
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0" style="border-radius: 15px;">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center" style="border-radius: 15px 15px 0 0;">
+                    <span class="fw-bold"><i class="bi bi-camera-video me-2"></i> Active Streams</span>
+                    <span class="badge bg-info">@Model.Count()</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">Name</th>
+                                    <th>Status</th>
+                                    <th>URL</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (!Model.Any())
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted py-4">No cameras found.</td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    @foreach (var cam in Model)
+                                    {
+                                        <tr>
+                                            <td class="ps-3 fw-bold">@cam.CameraName</td>
+                                            <td>
+                                                <span class="badge @(cam.IsActive ? "bg-success" : "bg-secondary")">
+                                                    @(cam.IsActive ? "Active" : "Idle")
+                                                </span>
+                                            </td>
+                                            <td class="small text-muted"><code>@cam.StreamUrl</code></td>
+                                            <td class="text-center">
+                                                <a asp-action="DeleteCamera" asp-route-id="@cam.CameraId" 
+                                                   class="btn btn-outline-danger btn-sm border-0" 
+                                                   onclick="return confirm('Delete this camera?')">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div> </div> </div> </div> </div> </div> 

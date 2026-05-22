@@ -1,0 +1,170 @@
+﻿@model FinalGraduationProject.Data.Models.DoctorProfile
+@{
+    ViewData["Title"] = "Supervisor Dashboard";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="~/css/style/supervisor_dashboard.css" />
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="p-4 mb-4 bg-white rounded-3 shadow-sm border-start border-primary border-5 animate__animated animate__fadeIn">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                            <i class="bi bi-person-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="fw-bold text-dark mb-1">Dr. @Model.Fname @Model.Lname</h2>
+                            <p class="text-muted mb-0">Active Subject: <span class="badge bg-primary">@ViewBag.SubjectName</span></p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-end gap-3 mt-3 mt-md-0">
+                        <div style="min-width: 250px;">
+                            <label class="small fw-bold text-muted mb-1">Select Exam Analysis Type:</label>
+                            <select id="examFilter" class="form-select shadow-sm border-primary" onchange="changeExamType()">
+                                <option value="Current Session" selected="@(ViewBag.ExamType == "Current Session")">🔴 Current Session (Live AI Data)</option>
+                                <option value="Quiz 1" selected="@(ViewBag.ExamType == "Quiz 1")">Quiz 1 Analysis</option>
+                                <option value="Midterm" selected="@(ViewBag.ExamType == "Midterm")">Midterm Exam</option>
+                                <option value="Final Exam" selected="@(ViewBag.ExamType == "Final Exam")">Final Exam Analysis</option>
+                                <option value="Quiz 2 ">Quiz 2 </option>
+                                <option value="All History" selected="@(ViewBag.ExamType == "All History")">Full Academic History</option>
+                            </select>
+                        </div>
+
+                        <a asp-controller="Account" asp-action="Logout"
+                           onclick="return confirm('Are you sure you want to logout?')"
+                           class="btn btn-outline-danger shadow-sm fw-bold d-flex align-items-center gap-2"
+                           style="height: 38px;">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-white h-100 animate__animated animate__fadeInLeft">
+                <div class="card-header bg-danger text-white py-3">
+                    <h5 class="card-title mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Violation Summary</h5>
+                </div>
+                <div class="card-body text-center py-5">
+                    <h6 class="text-muted text-uppercase small fw-bold">Analysis For: @ViewBag.ExamType</h6>
+                    <p class="display-2 fw-bold text-danger my-3">@(ViewBag.TotalReports ?? 0)</p>
+                    <p class="small text-muted mb-4">Real-time data synchronization active</p>
+                    <a asp-action="MyReports" class="btn  btn-lg w-100 fw-bold shadow-sm">
+                        <i class="bi bi-list-check me-2"></i>View Detailed List
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 h-100 animate__animated animate__zoomIn">
+                <div class="card-header bg-white border-0 py-3 d-flex justify-content-between">
+                    <h6 class="mb-0 fw-bold text-primary"><i class="bi bi-pie-chart-fill me-2"></i>Violation Distribution</h6>
+                    <span class="text-muted small">AI Classification</span>
+                </div>
+                <div class="card-body">
+                    <div style="position: relative; height:280px;">
+                        <canvas id="violationPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4 mb-5">
+        <div class="col-md-12">
+            <div class="card shadow-sm border-0 animate__animated animate__fadeInUp">
+                <div class="card-header bg-white border-0 py-3">
+                    <h6 class="mb-0 fw-bold text-primary"><i class="bi bi-bar-chart-fill me-2"></i>Violation Frequency Summary</h6>
+                </div>
+                <div class="card-body">
+                    <div style="position: relative; height:250px;">
+                        <canvas id="violationBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function changeExamType() {
+            var selectedValue = document.getElementById("examFilter").value;
+            window.location.href = '@Url.Action("Index", "Supervisor")?examType=' + encodeURIComponent(selectedValue);
+        }
+        window.onload = function () {
+            if (window.history && window.history.pushState) {
+                window.history.pushState('forward', null, './');
+                window.onpopstate = function () {
+                    window.location.reload();
+                };
+            }
+        }
+
+        const labels = ['Oral Cheating', 'Mobile Phone', 'No Face', 'Other'];
+        const dataValues = [
+            @(ViewBag.OralCheatingCount ?? 0), 
+            @(ViewBag.PhoneCount ?? 0), 
+            @(ViewBag.NoFaceCount ?? 0), 
+            @(ViewBag.OtherCount ?? 0)
+        ];
+        
+        const colors = ['#dc3545', '#212529', '#ffc107', '#0d6efd'];
+
+        const ctxPie = document.getElementById('violationPieChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{ 
+                    data: dataValues, 
+                    backgroundColor: colors, 
+                    borderWidth: 5, 
+                    borderColor: '#ffffff',
+                    hoverOffset: 15 
+                }]
+            },
+            options: { 
+                responsive: true, 
+                maintainAspectRatio: false, 
+                plugins: { 
+                    legend: { position: 'right', labels: { boxWidth: 15, padding: 20, font: { weight: 'bold' } } } 
+                },
+                cutout: '70%'
+            }
+        });
+
+        const ctxBar = document.getElementById('violationBarChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{ 
+                    label: 'Number of Incidents', 
+                    data: dataValues, 
+                    backgroundColor: colors, 
+                    borderRadius: 10,
+                    barThickness: 40
+                }]
+            },
+            options: { 
+                responsive: true, 
+                maintainAspectRatio: false, 
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1, color: '#999' }, grid: { borderDash: [5, 5] } },
+                    x: { grid: { display: false }, ticks: { color: '#666', font: { weight: 'bold' } } }
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,224 @@
+﻿@model FinalGraduationProject.Data.ViewModels.VerifyOTPViewModel
+
+@{
+    ViewData["Title"] = "Admin Verification";
+    Layout = null; 
+}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+        background-color: #f8fafd; 
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card.shadow-lg {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 450px; 
+        padding: 50px 40px !important;
+        border-radius: 30px !important; 
+        border: 1px solid #f0f0f0 !important;
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.03) !important;
+        text-align: center;
+    }
+
+    .card h4.text-primary {
+        font-size: 24px !important;
+        font-weight: 700 !important;
+        color: #000000 !important; 
+        margin-bottom: 25px !important;
+    }
+
+    hr {
+        display: none; 
+    }
+
+    .alert {
+        border-radius: 15px;
+        font-size: 13px;
+        border: none;
+        margin-bottom: 25px;
+    }
+
+    .alert-info {
+        background-color: #e3e6fa;
+        color: #4A55A2;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #333333;
+        margin-bottom: 10px;
+        text-align: left; 
+    }
+
+    .otp-input {
+        width: 100%;
+        height: 50px !important;
+        padding: 0 20px !important;
+        border: 1px solid #dce4f7 !important;
+        border-radius: 25px !important; 
+        font-size: 16px !important;
+        letter-spacing: 5px; 
+        color: #333;
+        outline: none;
+        transition: border-color 0.3s;
+        box-shadow: none !important;
+    }
+
+        .otp-input:focus {
+            border-color: #4A55A2 !important;
+            background-color: #fff;
+        }
+
+    .btn-success {
+        width: 100%;
+        height: 50px;
+        background-color: #4A55A2 !important;
+        border: none !important;
+        border-radius: 12px !important;
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        transition: background-color 0.3s;
+        margin-top: 10px;
+    }
+
+        .btn-success:hover {
+            background-color: #3b4482 !important;
+            transform: translateY(-1px);
+        }
+
+    #timerDisplay {
+        font-size: 14px !important;
+        color: #a7b6df !important;
+        margin-bottom: 15px;
+    }
+
+    .border-top {
+        border-top: 1px solid #f0f3f8 !important;
+        margin-top: 25px !important;
+    }
+
+    #resendContainer p {
+        font-size: 13px;
+        color: #333 !important;
+    }
+
+    .btn-outline-primary {
+        color: #a7b6df !important;
+        border: none !important;
+        text-decoration: underline !important;
+        font-size: 14px !important;
+        background: transparent !important;
+    }
+
+        .btn-outline-primary:hover {
+            color: #4A55A2 !important;
+        }
+
+    .fas, .far {
+        margin-right: 5px;
+    }</style>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Verification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="~/images/logo.jpg">
+
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/style(1).css" />
+
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 d-flex justify-content-center">
+            <div class="card shadow-lg p-4">
+                <h4 class="text-center mb-4 text-primary"><i class="fas fa-shield-alt"></i> Admin Verification</h4>
+                <hr />
+
+                @if (!string.IsNullOrEmpty(Model.StatusMessage))
+                {
+                    <div class="alert @(Model.StatusMessage.StartsWith("Error") ? "alert-danger" : "alert-info") small py-2">
+                        @Model.StatusMessage
+                    </div>
+                }
+
+                <form asp-controller="Admin" asp-action="VerifyOTP" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="AdminId" />
+                    <div class="form-group mb-4">
+                        <label class="fw-bold mb-2">Enter 6-Digit OTP Code</label>
+                        <input asp-for="OTPCode" class="form-control text-center otp-input" 
+                               type="text" maxlength="6" required autofocus placeholder="000000"/>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 btn-lg fw-bold">Verify Now</button>
+                </form>
+
+                <div class="text-center mt-3 border-top pt-3">
+                    <p id="timerDisplay" class="h6 text-muted fw-bold"></p>
+                    <div id="resendContainer" style="display:none;" class="animate__animated animate__fadeInUp">
+                        <p class="small text-muted mb-1">Didn't receive the code?</p>
+                        <a id="resendLink" asp-action="ResendOTP" asp-route-adminId="@Model.AdminId" 
+                           class="btn btn-outline-primary btn-sm px-4">Resend New Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+
+        window.onpageshow = function (event) {
+            if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+                window.location.reload();
+            }
+        };
+
+        var timerDisplay = document.getElementById('timerDisplay');
+        var resendContainer = document.getElementById('resendContainer');
+        var expiryTimeStr = '@ViewBag.OTPExpirationTime';
+        
+        if (expiryTimeStr && expiryTimeStr !== '') {
+            var deadline = new Date(expiryTimeStr).getTime();
+            
+            var countdownInterval = setInterval(function() {
+                var now = new Date().getTime();
+                var distance = deadline - now;
+                var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                if (distance > 0) {
+                    timerDisplay.innerHTML = '<i class="far fa-clock"></i> Code expires in: ' + seconds + "s";
+                    resendContainer.style.display = 'none';
+                } else {
+                    clearInterval(countdownInterval);
+                    timerDisplay.innerHTML = '<span class="text-danger fw-bold">Code Expired!</span>';
+                    resendContainer.style.display = 'block';
+                }
+            }, 1000);
+        } else {
+            resendContainer.style.display = 'block';
+        }
+    });
+</script>
+</body>
+</html>

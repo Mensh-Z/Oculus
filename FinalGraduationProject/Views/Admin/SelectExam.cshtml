@@ -1,0 +1,65 @@
+﻿@model dynamic
+@{
+    ViewData["Title"] = "Select Your Exam";
+    ViewData["UseBootstrap"] = false;
+}
+<link rel="stylesheet" href="~/css/style/examstart.css?v=1.1" />
+
+<div class="container">
+    <div class="exam-card">
+
+        <h1>Exam Selection</h1>
+
+        <p style="text-align:center; margin-bottom:30px; color:#a7b6df;">
+            Select subject to start the proctoring session.
+        </p>
+
+        <form asp-controller="Admin" asp-action="SelectExam" method="post">
+
+            <div class="input-group">
+                <label>Subject Name</label>
+
+                <div class="select-container">
+                    <select name="subjectName"
+                            class="input-field select-field"
+                            required
+                            id="SubName">
+
+                        <option value="">-- Choose Subject --</option>
+
+                        @foreach (var sub in (Dictionary<string, string>)ViewBag.Subjects) {
+                            <option value="@sub.Key">@sub.Key</option>
+                        }
+
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Subject Code</label>
+
+                <input type="text"
+                       name="subjectCode"
+                       id="SubCode"
+                       class="input-field"
+                       readonly />
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="start-btn">
+                    Start Proctoring Session
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+@section Scripts {
+    <script>
+        const subjectMap = @Html.Raw(Json.Serialize(ViewBag.Subjects));
+        document.getElementById('SubName').addEventListener('change', function() {
+            document.getElementById('SubCode').value = subjectMap[this.value] || "";
+        });
+    </script>
+}

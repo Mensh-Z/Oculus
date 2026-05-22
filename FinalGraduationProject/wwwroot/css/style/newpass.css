@@ -1,0 +1,130 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5; 
+    color: #333;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wrapper {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.password-card {
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 60px 40px;
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+
+.password-card h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 50px;
+}
+
+.form-container {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 20px;
+    color: #a0a8e0; 
+    font-size: 16px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 20px 14px 45px;
+    font-size: 15px;
+    border: 1px solid #a0a8e0;
+    border-radius: 30px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-control::placeholder {
+    color: #b5bbdf;
+}
+
+.form-control:focus {
+    border-color: #454c9a;
+    box-shadow: 0 0 0 3px rgba(69, 76, 154, 0.1);
+}
+
+
+.submit-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.btn-update {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #454c9a; 
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-update i {
+    font-size: 16px;
+}
+
+.btn-update:hover {
+    background-color: #353b7a;
+}
+
+
+@media (max-width: 576px) {
+    .password-card {
+        padding: 40px 20px;
+    }
+}

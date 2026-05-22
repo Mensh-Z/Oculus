@@ -1,0 +1,120 @@
+﻿@model FinalGraduationProject.Data.ViewModels.AddDoctorViewModel
+
+@{
+    ViewData["Title"] = "Add New Doctor";
+}
+<link rel="stylesheet" href="~/css/style/EditProctor.css?v=1.1" />
+
+<div class="container">
+    <div class="card">
+
+        <div class="card-header">
+            <h4>Add New Doctor Account</h4>
+        </div>
+
+        <form asp-controller="Management" asp-action="AddDoctor" method="post">
+
+            <div class="mb-3">
+                <span asp-validation-summary="ModelOnly" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Fname" class="form-label">First Name</label>
+                    <input asp-for="Fname" class="form-control" autofocus />
+                    <span asp-validation-for="Fname" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Lname" class="form-label">Last Name</label>
+                    <input asp-for="Lname" class="form-control" />
+                    <span asp-validation-for="Lname" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Age" class="form-label">Age</label>
+                    <input asp-for="Age" type="number" class="form-control" min="25" max="75" />
+                    <span asp-validation-for="Age" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Department" class="form-label">Department</label>
+
+                    <select asp-for="Department" class="form-control">
+                        <option value="">-- Select Department --</option>
+                        @if (ViewBag.Departments != null)
+                        {
+                            foreach (var dept in (List<string>)ViewBag.Departments)
+                            {
+                                <option value="@dept">@dept</option>
+                            }
+                        }
+                    </select>
+
+                    <span asp-validation-for="Department" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Address" class="form-label">Address</label>
+                    <input asp-for="Address" class="form-control" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <label asp-for="Email" class="form-label">Email Address</label>
+                <input asp-for="Email" type="email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success zoz">Add Doctor Account</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    @if (TempData["SuccessDoctorName"] != null)
+    {
+        <script>
+            Swal.fire({
+                title: 'Success!',
+                text: 'Dr. @TempData["SuccessDoctorName"] has been added successfully.',
+                icon: 'success',
+                confirmButtonText: 'View Doctors List',
+                confirmButtonColor: '#0d6efd'
+            }).then((result) => {
+                window.location.href = '@Url.Action("ListDoctors", "Management")';
+            });
+        </script>
+    }
+}

@@ -1,0 +1,87 @@
+
+body {
+    background-color: #f8fafd; 
+}
+
+.container {
+    max-width: 1200px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s ease;
+}
+
+.stat-icon-wrapper {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.card.shadow-sm {
+    background: #ffffff !important;
+    border-radius: 16px !important; 
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+    padding: 10px;
+}
+
+.card-header {
+    background-color: transparent !important;
+    border-bottom: none !important;
+    padding: 20px 25px 10px 25px !important;
+}
+
+    .card-header h5, .card-header h6 {
+        font-size: 16px;
+        color: #1a1a1a !important;
+        font-weight: 700 !important;
+    }
+
+.col-md-4 .card.bg-danger {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+}
+
+.col-md-4 .card-header.bg-danger {
+    background-color: transparent !important;
+    color: #1a1a1a !important;
+}
+
+.col-md-4 .display-2 {
+    color: #4A55A2 !important; 
+    font-size: 48px !important;
+}
+.btn-lg {
+    background-color: #4A55A2;
+    color :white;
+}
+    .btn-lg:hover {
+        background-color: wheat;
+    }
+    #examFilter {
+        border-radius: 8px;
+        border: 1px solid #eef2f7;
+        background-color: #fcfdfe;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+.animate__animated {
+    animation-duration: 0.8s;
+}
+
+#violationPieChart {
+    margin-top: 10px;
+}

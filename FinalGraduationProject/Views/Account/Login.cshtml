@@ -1,0 +1,98 @@
+﻿@model FinalGraduationProject.Data.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="~/images/logo.jpg">
+
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/style(1).css" />
+
+    <style>
+        .full-height { min-height: 100vh; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+
+        .welcome-text h1 {
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            gap: 5px; 
+        }
+
+        #O {
+            font-size: 150px;
+            color: #454C9A;
+            line-height: 1; 
+        }
+
+        .CULUS {
+            font-size: 60px; 
+            color: #454C9A;
+            font-weight: 500;
+            margin-top: 70px; 
+            margin-right:20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid p-0 overflow-hidden">
+        <div class="row g-0 full-height">
+            <div class="col-lg-6 d-none d-lg-block backimg">
+            </div>
+
+            <div class="col-lg-6 col-md-12 flex-center bg-white">
+                <div class="signin-form px-4">
+                    <div class="welcome-text mb-4">
+                        <h1><span id="O">O</span> <span class="CULUS">CULUS</span></h1>
+                        <p>Welcome back! Please enter your details.</p>
+                    </div>
+
+                    <h2>Sign In</h2>
+
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger text-center box-verfiy" style="color: #ff3b30; border: 1px solid #ff3b30;">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+
+                    <form asp-controller="Account" asp-action="Login" method="post">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="mb-4">
+                            <label asp-for="Email" class="form-label">Email Address</label>
+                            <input asp-for="Email" class="form-control" placeholder="Enter your email" required />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label">Password</label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" required />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="custom-btn shadow-sm">Login</button>
+
+                        <div class="mt-4">
+                            <a asp-controller="Account" asp-action="ForgotPassword" class="admin-link">
+                                <i class="bi bi-question-circle"></i> Forgot Password?
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.13/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

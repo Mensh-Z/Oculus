@@ -1,0 +1,59 @@
+﻿@model FinalGraduationProject.Data.ViewModels.EditDoctorViewModel
+
+@{
+    ViewData["Title"] = "Edit Supervisor";
+}
+<link rel="stylesheet" href="~/css/style/EditProctor.css?v=1.1" />
+
+<div class="container">
+    <div class="card">
+
+        <div class="card-header">
+            <h4>Edit Supervisor Information</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="EditDoctor" method="post">
+                <input type="hidden" asp-for="DoctorId" />
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Fname" class="form-label">First Name</label>
+                        <input asp-for="Fname" class="form-control" placeholder="Enter first name" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Lname" class="form-label">Last Name</label>
+                        <input asp-for="Lname" class="form-control" placeholder="Enter last name" />
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Email" class="form-label">Email Address</label>
+                        <input asp-for="Email" class="form-control" type="email" placeholder="example@domain.com" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Department" class="form-label">Department</label>
+                        <input asp-for="Department" class="form-control" placeholder="e.g. Quality Control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+                        <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">Save Changes</button>
+                    <a asp-action="ListDoctors" class="btn btn-secondary">Cancel</a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>

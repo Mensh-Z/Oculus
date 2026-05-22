@@ -1,0 +1,50 @@
+﻿@model List<FinalGraduationProject.Data.Models.ViolationReport>
+
+@{
+    ViewData["Title"] = "Violation Reports Log";
+}
+
+<h2 class="display-4 text-center mb-4">Violation Reports Log</h2>
+<hr />
+
+<div class="text-center mb-4">
+    <a asp-controller="Home" asp-action="LiveFeed" class="btn btn-primary btn-lg">
+        View Live Camera Streams (9-Grid)
+    </a>
+</div>
+
+<p class="text-muted text-center">Violation Records Logged by AI</p>
+<hr />
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info text-center" role="alert">
+        No violation records found yet. The system is ready to receive alerts from the AI model.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Log ID</th>
+                <th>Violation Type</th>
+                <th>Camera</th>
+                <th>Confidence Score</th>
+                <th>Timestamp (Local)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var report in Model)
+            {
+                <tr>
+                    <td>@report.LogId</td>
+                    <td>@report.ViolationType</td>
+                    <td>Stream @report.CameraStreamId</td>
+                    <td>@report.ConfidenceScore.ToString("P0")</td> 
+                    <td>@report.Timestamp.ToLocalTime().ToString("g")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

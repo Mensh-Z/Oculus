@@ -1,0 +1,94 @@
+:root {
+    --primary-color: #4A55A2;
+    --primary-hover: #3b4482;
+    --dark-bg: #1a1e3a;
+}
+
+h2.text-dark {
+    color: #2c3e50 !important;
+}
+
+.text-primary, .bi-camera-reels-fill {
+    color: var(--primary-color) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    transition: all 0.3s ease;
+}
+
+    .btn-primary:hover {
+        background-color: var(--primary-hover) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(74, 85, 162, 0.3) !important;
+    }
+
+.btn-outline-primary {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    background: transparent;
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--primary-color) !important;
+        color: #fff !important;
+    }
+
+.card {
+    border-radius: 15px !important;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05) !important;
+}
+
+    .card.border-primary {
+        border: 2px solid var(--primary-color) !important;
+    }
+
+.card-body .badge.bg-dark {
+    background-color: var(--dark-bg) !important;
+}
+
+.badge.bg-dark {
+    background-color: #2d3436 !important;
+}
+
+.modal-content {
+    border-radius: 20px !important;
+}
+
+.modal-header {
+    background-color: var(--dark-bg) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.spinner-border.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.transition {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.hover-shadow:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12) !important;
+}
+
+video {
+    border-radius: 0 0 15px 15px;
+    outline: none;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}

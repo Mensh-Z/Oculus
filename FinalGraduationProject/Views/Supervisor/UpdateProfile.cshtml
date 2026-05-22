@@ -1,0 +1,51 @@
+﻿@model FinalGraduationProject.Data.Models.DoctorProfile
+
+@{
+    ViewData["Title"] = "Update Profile";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">Edit Personal Information</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="UpdateProfile" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Full Name</label>
+                            <input type="text" class="form-control bg-light" value="@Model.Fname @Model.Lname" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Department" class="form-label fw-bold">Department</label>
+                            <input asp-for="Department" class="form-control" placeholder="Enter your department" />
+                        </div>
+
+                        <hr class="my-4" />
+                        <h6 class="text-danger mb-3">Security & Password</h6>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Login Email</label>
+                            <input type="text" class="form-control bg-light" value="@Model.Account.Email" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">New Password</label>
+                            <input type="password" name="NewPassword" class="form-control" placeholder="Leave blank to keep current password" />
+                            <small class="text-muted">Only fill this if you want to change your password.</small>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary fw-bold">Save Changes</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
